@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Theme tokens (RGB triplets). We apply the theme on <html data-theme="..."> */
+html[data-theme='morning'] {
+  --c-bg: 248 250 252;
+  --c-fg: 9 9 11;
+  --c-muted: 82 82 91;
+  --c-border: 226 232 240;
+  --c-card: 255 255 255;
+  --c-card-2: 248 250 252;
+  --c-primary: 59 130 246;
+  --c-primary-2: 99 102 241;
+  --c-trail: 0 0 0;
+}
+
+html[data-theme='evening'] {
+  --c-bg: 10 12 20;
+  --c-fg: 244 244 245;
+  --c-muted: 161 161 170;
+  --c-border: 39 39 42;
+  --c-card: 17 19 28;
+  --c-card-2: 12 14 22;
+  --c-primary: 236 72 153;
+  --c-primary-2: 168 85 247;
+  --c-trail: 255 255 255;
+}
+
+html[data-theme='night'] {
+  --c-bg: 6 7 10;
+  --c-fg: 244 244 245;
+  --c-muted: 161 161 170;
+  --c-border: 39 39 42;
+  --c-card: 12 13 18;
+  --c-card-2: 10 11 16;
+  --c-primary: 34 211 238;
+  --c-primary-2: 99 102 241;
+  --c-trail: 255 255 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --c-bg: 6 7 10;
+    --c-fg: 244 244 245;
+    --c-muted: 161 161 170;
+    --c-border: 39 39 42;
+    --c-card: 12 13 18;
+    --c-card-2: 10 11 16;
+    --c-primary: 34 211 238;
+    --c-primary-2: 99 102 241;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-bg text-fg antialiased selection:bg-primary/25 selection:text-fg;
+  }
+
+  a {
+    @apply text-fg/90 hover:text-fg;
+  }
+}
+
+/* Gradient background + subtle grid */
+.bg-hero {
+  background:
+    radial-gradient(900px 600px at 15% 20%, rgb(var(--c-primary) / 0.22), transparent 60%),
+    radial-gradient(800px 600px at 90% 10%, rgb(var(--c-primary-2) / 0.18), transparent 55%),
+    radial-gradient(600px 500px at 70% 85%, rgb(var(--c-primary) / 0.12), transparent 55%),
+    linear-gradient(to bottom, rgb(var(--c-bg)), rgb(var(--c-bg)));
+}
+
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--c-card) / 0.62),
+    rgb(var(--c-card-2) / 0.38)
+  );
+  border: 1px solid rgb(var(--c-border) / 0.65);
+  backdrop-filter: blur(18px);
+}
+
+.mm-card {
+  transform: translateZ(0);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.mm-text {
+  display: inline-block;
+  transform: translateZ(0);
+}
+
+.mm-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--c-primary) / 0.22),
+    rgb(var(--c-primary-2) / 0.18)
+  );
+  filter: blur(22px);
+  opacity: 0;
+}
+
+.no-tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
